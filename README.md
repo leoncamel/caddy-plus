@@ -96,11 +96,11 @@ Use `caddy-plus-verify-version <version>` before adding or changing a matrix ent
 
 Current plugin mapping:
 
-| Caddy version | alidns | coraza-caddy | caddy-l4 |
-| --- | --- | --- | --- |
-| `2.10.2` | `v1.0.29` | `v2.2.0` | — |
-| `2.11.2` | `v1.0.29` | `v2.5.0` | — |
-| `2.11.7` | `v1.0.29` | `v2.6.2` | `v0.1.2` |
+| Caddy version | alidns | acmedns | coraza-caddy | caddy-l4 |
+| --- | --- | --- | --- | --- |
+| `2.10.2` | `v1.0.29` | — | `v2.2.0` | — |
+| `2.11.2` | `v1.0.29` | — | `v2.5.0` | — |
+| `2.11.7` | `v1.0.29` | `v0.7.0` | `v2.6.2` | `v0.1.2` |
 
 ## License
 
