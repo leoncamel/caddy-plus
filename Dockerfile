@@ -34,4 +34,6 @@ LABEL org.opencontainers.image.title="Caddy Plus" \
       org.opencontainers.image.caddy.version="${CADDY_VERSION}" \
       org.opencontainers.image.caddy.plugins="${PLUGIN_SET}"
 
+RUN apk upgrade --no-cache
+
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy

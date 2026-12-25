@@ -35,7 +35,7 @@ variables:
   - key: RELEASE_PLATFORMS
     value: linux/amd64,linux/arm64
   - key: DRY_BUILD_CADDY_VERSION
-    value: "2.11.7"
+    value: "2.11.9"
   - key: BUILD_CADDY_VERSION
     value: ""
   - key: PUSH_IMAGES

@@ -17,7 +17,7 @@ caddy-plus-check
 caddy-plus-build
 caddy-plus-modules
 caddy-plus-smoke
-caddy-plus-verify-version 2.11.7
+caddy-plus-verify-version 2.11.9
 ```
 
 One-shot usage is also supported:
@@ -27,7 +27,7 @@ devenv test
 devenv shell caddy-plus-check
 devenv shell caddy-plus-build
 devenv shell caddy-plus-smoke
-devenv shell caddy-plus-verify-version 2.11.7
+devenv shell caddy-plus-verify-version 2.11.9
 ```
 
 ## GitHub Actions
@@ -101,6 +101,7 @@ Current plugin mapping:
 | `2.10.2` | `v1.0.29` | — | `v2.2.0` | — |
 | `2.11.2` | `v1.0.29` | — | `v2.5.0` | — |
 | `2.11.7` | `v1.0.29` | `v0.7.0` | `v2.6.2` | `v0.1.2` |
+| `2.11.9` | `v1.0.29` | `v0.7.0` | `v2.7.1` | `v0.1.3` |
 
 ## License
 

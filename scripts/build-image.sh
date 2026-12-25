@@ -10,6 +10,7 @@ BUILD_CACHE="${BUILD_CACHE:-none}"
 ACR_IMAGE_NAME="${ACR_IMAGE_NAME:-}"
 PROVENANCE="${PROVENANCE:-true}"
 SBOM="${SBOM:-false}"
+TAG_SUFFIX="${TAG_SUFFIX:-}"
 
 if [ -z "${IMAGE_NAME:-}" ] && [ "${GITHUB_REPOSITORY:-}" ]; then
   IMAGE_NAME="ghcr.io/$(printf "%s" "$GITHUB_REPOSITORY" | tr "[:upper:]" "[:lower:]")"
@@ -112,14 +113,28 @@ for version in $versions; do
     --label "org.opencontainers.image.revision=$revision" \
     --label "org.opencontainers.image.version=$version" \
     --label "org.opencontainers.image.caddy.version=$version" \
-    --label "org.opencontainers.image.caddy.plugins=$plugin_set" \
-    --tag "$IMAGE_NAME:caddy-$version" \
-    --tag "$IMAGE_NAME:caddy-$version-alpine"
+    --label "org.opencontainers.image.caddy.plugins=$plugin_set"
+
+  if [ -n "$TAG_SUFFIX" ]; then
+    set -- "$@" \
+      --tag "$IMAGE_NAME:caddy-$version-$TAG_SUFFIX" \
+      --tag "$IMAGE_NAME:caddy-$version-alpine-$TAG_SUFFIX"
+  else
+    set -- "$@" \
+      --tag "$IMAGE_NAME:caddy-$version" \
+      --tag "$IMAGE_NAME:caddy-$version-alpine"
+  fi
 
   if [ -n "$ACR_IMAGE_NAME" ]; then
-    set -- "$@" \
-      --tag "$ACR_IMAGE_NAME:caddy-$version" \
-      --tag "$ACR_IMAGE_NAME:caddy-$version-alpine"
+    if [ -n "$TAG_SUFFIX" ]; then
+      set -- "$@" \
+        --tag "$ACR_IMAGE_NAME:caddy-$version-$TAG_SUFFIX" \
+        --tag "$ACR_IMAGE_NAME:caddy-$version-alpine-$TAG_SUFFIX"
+    else
+      set -- "$@" \
+        --tag "$ACR_IMAGE_NAME:caddy-$version" \
+        --tag "$ACR_IMAGE_NAME:caddy-$version-alpine"
+    fi
   fi
 
   if [ "$BUILD_CACHE" = "gha" ]; then
